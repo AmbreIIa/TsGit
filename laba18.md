@@ -196,7 +196,7 @@ if (orderForm) {
 ## 2. Скріншоти
  
 ### Результат runCopyExperiment()
-![Результат роботи скрипта](screnshots/laba18_1.png)
+![Результат роботи скрипта](screnshot/laba18_1.png)
  
 Очікуваний вивід:
 ```
@@ -209,7 +209,7 @@ deepCopy has extraNote: true
 ```
  
 ### Попередній перегляд DTO
-![DTO у форматі snake_case](screenshots/laba18_4.png)
+![DTO у форматі snake_case](screenshot/laba18_4.png)
  
 ### Перевірка Object.isFrozen()
 Команди для консолі:
@@ -220,7 +220,7 @@ Object.isFrozen(dto.items[0]);   // true
 dto.items[0].quantity = 999;
 dto.items[0].quantity;           // значення не змінилося
 ```
-![Результат роботи скрипта](screnshots/laba18_2.png)
+![Результат роботи скрипта](screnshot/laba18_2.png)
  
 ## 3. Відповіді на контрольні запитання
  
@@ -331,4 +331,4 @@ if (copyDtoBtn) {
  
 Перевірка: оформити замовлення, натиснути кнопку та вставити вміст буфера в редактор.
  
-![Результат роботи скрипта](screnshots/laba18_3.png)
+![Результат роботи скрипта](screnshot/laba18_3.png)
