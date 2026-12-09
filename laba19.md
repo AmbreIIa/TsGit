@@ -101,11 +101,11 @@ function showToast(message, type = 'info') {
 ## 1. Оновлений інтерфейс (нічна тема)
 ![](screenshot/laba19_1.png)
 ## 2. Оновлений інтерфейс (денна тема)
-![](screenshot/laba19_1.png)
+![](screenshot/laba19_3.png)
 ## 3. toast-сповіщення
-![](screenshot/laba19_1.png)
+![](screenshot/laba19_2.png)
 ## 4. вкладки Network
-![](screenshot/laba19_1.png)
+![](screenshot/laba19_4.png)
 
 ### Відповіді на питання:
 ## 1.CDN: мережа серверів для швидкої доставки файлів. Плюси - швидкість, кеш, не треба збирач; мінуси - залежність від інтернету та стороннього сервера.
