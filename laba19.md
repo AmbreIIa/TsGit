@@ -101,7 +101,7 @@ function showToast(message, type = 'info') {
 ## 1. Оновлений інтерфейс (нічна тема)
 ![](screenshot/laba19_1.png)
 ## 2. Оновлений інтерфейс (денна тема)
-![](screenshot/laba19_3.png)
+![](screenshot/lab19_3.png)
 ## 3. toast-сповіщення
 ![](screenshot/laba19_2.png)
 ## 4. вкладки Network
