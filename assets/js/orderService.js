@@ -10,27 +10,23 @@ function runCopyExperiment() {
     extraNote: undefined
   };
 
-  // 1. Поверхнева копія (Spread): копіюється лише верхній рівень
   const shallowCopy = { ...originalOrder };
   shallowCopy.customer.address.city = 'Львів';
 
   console.log('Оригінал після зміни shallowCopy:', originalOrder.customer.address.city);
 
-  // Повертаємо початкове значення для чистоти тесту
   originalOrder.customer.address.city = 'Київ';
 
-  // 2. Клонування через JSON: втрачає Date (стає рядком) і видаляє undefined
   const jsonCopy = JSON.parse(JSON.stringify(originalOrder));
-  console.log('JSON createdAt instanceof Date:', jsonCopy.createdAt instanceof Date); // false
-  console.log('JSON has extraNote:', Object.hasOwn(jsonCopy, 'extraNote'));           // false
+  console.log('JSON createdAt instanceof Date:', jsonCopy.createdAt instanceof Date);
+  console.log('JSON has extraNote:', Object.hasOwn(jsonCopy, 'extraNote'));
 
-  // 3. Сучасний стандарт structuredClone(): повна ізоляція та збереження Date
   const deepCopy = structuredClone(originalOrder);
   deepCopy.customer.address.city = 'Одеса';
 
-  console.log('Оригінал після зміни deepCopy:', originalOrder.customer.address.city); // 'Київ'
-  console.log('deepCopy createdAt instanceof Date:', deepCopy.createdAt instanceof Date); // true
-  console.log('deepCopy has extraNote:', Object.hasOwn(deepCopy, 'extraNote'));           // true
+  console.log('Оригінал після зміни deepCopy:', originalOrder.customer.address.city);
+  console.log('deepCopy createdAt instanceof Date:', deepCopy.createdAt instanceof Date);
+  console.log('deepCopy has extraNote:', Object.hasOwn(deepCopy, 'extraNote'));
 }
 
 // ===================== ЛР №18: утиліти ключів та заморожування =====================
@@ -55,7 +51,6 @@ function convertKeysToSnakeCase(data) {
   return data;
 }
 
-// Додаткове завдання: зворотна трансформація snake_case -> camelCase
 function toCamelCase(str) {
   return str.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
 }
@@ -77,7 +72,6 @@ function convertKeysToCamelCase(data) {
   return data;
 }
 
-// Додаткове завдання: порівняння двох об'єктів та повернення лише змінених полів
 function diffObjects(prevObj = {}, nextObj = {}) {
   const changes = {};
   for (const [key, nextVal] of Object.entries(nextObj)) {
@@ -118,14 +112,12 @@ class OrderProcessingService {
   }
 
   buildOrderDTO(rawFormData, rawCartItems) {
-    // 1. Ізолюємо кошик через structuredClone
     const safeCart = structuredClone(rawCartItems);
 
     if (!Array.isArray(safeCart) || safeCart.length === 0) {
       throw new Error('Неможливо оформити порожнє замовлення!');
     }
 
-    // 2. Деструктуризація полів форми з перейменуванням та дефолтами
     const {
       client_name: rawName = '',
       client_phone: rawPhone = '',
@@ -137,7 +129,6 @@ class OrderProcessingService {
       promo_code: rawPromo = ''
     } = rawFormData || {};
 
-    // 3. Санітизація даних покупця
     const cleanCustomer = {
       fullName: rawName.trim().replace(/\s+/g, ' '),
       phone: rawPhone.replace(/[^\d+]/g, '').trim(),
@@ -148,12 +139,10 @@ class OrderProcessingService {
       throw new Error('Перевірте коректність імені та номера телефону!');
     }
 
-    // 4. Перевірка методу оплати за білим списком
     const paymentMethod = this.allowedPaymentMethods.includes(rawPayment)
       ? rawPayment
       : 'card_online';
 
-    // 5. Нормалізація товарів кошика
     const cleanItems = safeCart.map(({ id, quantity = 1, price }) => {
       const parsedQty = Number.parseInt(quantity, 10);
       const parsedPrice = Number.parseFloat(price);
@@ -173,7 +162,6 @@ class OrderProcessingService {
       };
     });
 
-    // 6. Збирання проміжного клієнтського об'єкта (camelCase)
     const parsedBranch = Number.parseInt(rawBranch, 10);
     const clientOrderObject = {
       customer: cleanCustomer,
@@ -189,15 +177,12 @@ class OrderProcessingService {
       clientTimestamp: new Date().toISOString()
     };
 
-    // 7. Видалення необов'язкових null-властивостей на верхньому рівні
     const sanitizedOrder = Object.fromEntries(
       Object.entries(clientOrderObject).filter(([_, value]) => value !== null)
     );
 
-    // 8. Конвертація ключів у snake_case для бекенда
     const serverPayloadDTO = convertKeysToSnakeCase(sanitizedOrder);
 
-    // 9. Глибоке заморожування перед поверненням
     return deepFreeze(serverPayloadDTO);
   }
 
