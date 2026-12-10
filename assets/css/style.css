@@ -540,3 +540,115 @@ body {
   .page-layout > * { min-width: 0; }
   footer { flex-direction: column; gap: 16px; text-align: center; }
 }
+
+/* ===== ЛР №19: стилізація UI-бібліотек (Swiper, Lucide, Toastify) ===== */
+.promo-section {
+  max-width: 1400px;
+  margin: 24px auto 0;
+  padding: 0 5%;
+}
+
+.promo-section .section-header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.promo-swiper {
+  padding: 12px 4px 42px;
+  --swiper-theme-color: var(--accent-color);
+  --swiper-navigation-size: 22px;
+  --swiper-pagination-bullet-inactive-color: var(--text-muted);
+  --swiper-pagination-bullet-inactive-opacity: 0.45;
+}
+
+.promo-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.promo-card:hover {
+  border-color: var(--accent-color);
+}
+
+.promo-card h3 {
+  margin: 0 0 8px;
+  color: var(--text-main);
+}
+
+.promo-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.promo-badge {
+  align-self: flex-start;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.promo-add-btn {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+.ui-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.btn-cart,
+.btn-theme,
+.btn-secondary,
+.btn-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+body.dark-theme .swiper-button-prev,
+body.dark-theme .swiper-button-next {
+  background-color: var(--bg-card);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+}
