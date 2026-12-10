@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TuzShop — Магазин майбутнього</title>
+
+    <!-- ЛР №19: стилі сторонніх UI-бібліотек через CDN (обов'язково перед style.css) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css" crossorigin="anonymous">
+
+    <!-- Власні стилі підключаються після CDN -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,49 +25,109 @@
     </div>
     
     <button class="menu-toggle" aria-label="Відкрити меню">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-        </svg>
+        <i data-lucide="menu" class="ui-icon"></i>
     </button>
 
     <nav class="main-nav">
         <ul>
             <li><a href="index.html">Головна</a></li>
-            <li><a href="#">Товари</a></li>
+            <li><a href="#products-section">Товари</a></li>
             <li><a href="#">Про нас</a></li>
             <li>
                 <a href="check.html" class="btn-cart">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                    </svg>
+                    <i data-lucide="user" class="ui-icon"></i>
                     <span>Контакти</span>
                 </a>
             </li>
             <li>
                 <button class="btn-cart" id="cartBtn">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121 -2.3 2.1 -4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                    </svg>
+                    <i data-lucide="shopping-cart" class="ui-icon"></i>
                     <span>Кошик</span>
+                    <span id="cartCountBadge" class="cart-badge">0</span>
                 </button>
             </li>
-            <button id="themeToggleBtn" class="btn btn-theme" aria-label="Перемкнути тему">
-                <span class="theme-icon">🌙</span>
-                <span class="theme-text">Темна тема</span>
-            </button>
+            <li>
+                <button id="themeToggleBtn" class="btn btn-theme" aria-label="Перемкнути тему">
+                    <span class="theme-icon"><i data-lucide="moon" class="ui-icon"></i></span>
+                    <span class="theme-text">Темна тема</span>
+                </button>
+            </li>
         </ul>
     </nav>
 </header>
 
 <main>
-    <section class="hero">
+    <section class="hero" data-aos="fade-down">
         <h2>Новинки 2026</h2>
         <p>Ознайомтесь із найновішими гаджетами цього року</p>
     </section>
 
-    <div class="page-layout">
-        <aside class="sidebar">
-            <h3>Фільтри</h3>
+    <section class="promo-section" data-aos="fade-up">
+        <div class="section-header">
+            <h2><i data-lucide="flame" class="ui-icon"></i> Хіти продажів та акції</h2>
+        </div>
+
+        <div class="swiper promo-swiper" id="promoSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide promo-card">
+                    <div>
+                        <span class="promo-badge">-15%</span>
+                        <h3>Рюкзак Fjallraven Foldsack</h3>
+                        <p>Місткий міський рюкзак із відділенням для ноутбука до 15 дюймів.</p>
+                    </div>
+                    <button type="button" class="btn btn-buy promo-add-btn" data-product-id="1">
+                        <i data-lucide="shopping-bag" class="ui-icon"></i>
+                        <span>Додати в кошик</span>
+                    </button>
+                </div>
+
+                <div class="swiper-slide promo-card">
+                    <div>
+                        <span class="promo-badge">ХІТ</span>
+                        <h3>Стильна куртка Mens Cotton</h3>
+                        <p>Практична бавовняна куртка для весни та осені зі знижкою.</p>
+                    </div>
+                    <button type="button" class="btn btn-buy promo-add-btn" data-product-id="3">
+                        <i data-lucide="shopping-bag" class="ui-icon"></i>
+                        <span>Додати в кошик</span>
+                    </button>
+                </div>
+
+                <div class="swiper-slide promo-card">
+                    <div>
+                        <span class="promo-badge">NEW</span>
+                        <h3>Браслет John Hardy Legends</h3>
+                        <p>Преміальна прикраса зі срібла та золота з ручним плетінням.</p>
+                    </div>
+                    <button type="button" class="btn btn-buy promo-add-btn" data-product-id="5">
+                        <i data-lucide="shopping-bag" class="ui-icon"></i>
+                        <span>Додати в кошик</span>
+                    </button>
+                </div>
+
+                <div class="swiper-slide promo-card">
+                    <div>
+                        <span class="promo-badge">TOP</span>
+                        <h3>Каблучка White Gold Plated</h3>
+                        <p>Елегантний подарунок із фіанітами та безкоштовною доставкою.</p>
+                    </div>
+                    <button type="button" class="btn btn-buy promo-add-btn" data-product-id="7">
+                        <i data-lucide="shopping-bag" class="ui-icon"></i>
+                        <span>Додати в кошик</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Елементи керування Swiper -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev" aria-label="Попередній слайд"></div>
+            <div class="swiper-button-next" aria-label="Наступний слайд"></div>
+        </div>
+    </section>
+
+    <div class="page-layout" id="products-section">
+        <aside class="sidebar" data-aos="fade-right">
+            <h3><i data-lucide="sliders-horizontal" class="ui-icon"></i> Фільтри</h3>
             <div class="filter-group">
                 <h4>Категорії</h4>
                 <ul>
@@ -72,7 +139,7 @@
             </div>
 
             <div class="favorite-zone" id="favoriteZone">
-                <p>Перетягніть сюди товари Улюблене</p>
+                <p><i data-lucide="heart" class="ui-icon"></i> Перетягніть сюди товари в Улюблене</p>
             </div>
         </aside>
 
@@ -106,13 +173,19 @@
                     <option value="rating_desc">Рейтинг: найкращі спочатку</option>
                 </select>
 
-                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Скинути</button>
-                <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Поділитися</button>
+                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">
+                    <i data-lucide="rotate-ccw" class="ui-icon"></i>
+                    <span>Скинути</span>
+                </button>
+                <button type="button" id="shareLinkBtn" class="btn btn-secondary">
+                    <i data-lucide="share-2" class="ui-icon"></i>
+                    <span>Поділитися</span>
+                </button>
             </section>
 
             <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
 
-            <div class="products-grid"></div>
+            <div class="products-grid" id="products-grid"></div>
             
             <nav id="pagination" class="pagination" aria-label="Сторінки каталогу"></nav>
         </section>
@@ -131,8 +204,10 @@
 <div class="modal-overlay hidden" id="cartOverlay">
     <div class="modal-window">
         <div class="modal-header">
-            <h2>Ваш Кошик</h2>
-            <button class="close-btn" id="closeCartBtn">&times;</button>
+            <h2><i data-lucide="shopping-cart" class="ui-icon"></i> Ваш Кошик</h2>
+            <button class="close-btn" id="closeCartBtn" aria-label="Закрити кошик">
+                <i data-lucide="x" class="ui-icon"></i>
+            </button>
         </div>
 
         <div class="cart-items" id="cartItemsContainer">
@@ -169,6 +244,7 @@
                 <div class="form-row" style="margin-bottom: 12px;">
                     <label for="deliveryCity" style="display: block; margin-bottom: 4px;">Місто доставки:</label>
                     <input type="text" id="deliveryCity" name="delivery_city" placeholder="Київ" required style="width: 100%; padding: 8px; box-sizing: border-box;">  
+                    <span class="input-error" id="cityError" style="color: red; font-size: 13px;"></span>
                 </div>
 
                 <div class="form-row" style="margin-bottom: 12px;">
@@ -190,15 +266,17 @@
                     <textarea id="orderComment" name="order_comment" rows="2" placeholder="Необов'язково" style="width: 100%; padding: 8px; box-sizing: border-box;"></textarea>
                 </div>
 
-                <button type="submit" id="btnPlaceOrder" style="width: 100%; padding: 10px 20px; background: #28a785; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
-                    Підтвердити замовлення
+                <button type="submit" id="btnPlaceOrder" style="width: 100%; padding: 10px 20px; background: #28a785; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i data-lucide="check-circle" class="ui-icon"></i>
+                    <span>Підтвердити замовлення</span>
                 </button>
             </form>
 
             <details class="dto-preview-box">
                 <summary>Попередній перегляд DTO для бекенда (JSON)</summary>
                 <button type="button" id="copyDtoBtn" class="btn btn-secondary" style="margin-top: 8px; font-size: 12px; padding: 4px 10px;">
-                    📋 Копіювати JSON DTO
+                    <i data-lucide="copy" class="ui-icon"></i>
+                    <span>Копіювати JSON DTO</span>
                 </button>
                 <pre id="dtoPreviewOutput" class="dto-preview-code">Оформіть замовлення, щоб побачити DTO...</pre>
             </details>
@@ -206,7 +284,14 @@
     </div>
 </div>
 
-<script src="assets/js/orderService.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+
+<!-- Локальні скрипти проєкту -->
+<script src="assets/scripts/orderService.js"></script>
+<script src="assets/scripts/uiPlugins.js"></script>
+<script src="assets/scripts/main.js"></script>
 </body>
 </html>
